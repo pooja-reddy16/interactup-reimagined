@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InteractUp – Compete on real problems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5f6fb;--surface:#fff;--ink:#14143a;--muted:#5b5d7e;--line:#dcdeef;--brand:#3037f0;--brand-ink:#fff;--hot:#ff5a4e;--sun:#ffd23f;--shadow:0 1px 0 var(--line);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f2b;--surface:#171944;--ink:#eef0ff;--muted:#a3a6d4;--line:#2b2d63;--brand:#8c92ff;--brand-ink:#0e0f2b}}
+:root[data-theme="dark"]{--bg:#0e0f2b;--surface:#171944;--ink:#eef0ff;--muted:#a3a6d4;--line:#2b2d63;--brand:#8c92ff;--brand-ink:#0e0f2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em;margin-right:auto}
+.logo i{font-style:normal;color:var(--hot)}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--brand);color:var(--brand-ink);font:600 16px "Instrument Sans",sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.icon{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:18px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:64px 0 72px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+.hero p{font-size:19px;color:var(--muted);max-width:30em;margin:22px 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.board{background:var(--surface);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--brand);overflow:hidden}
+.board-top{background:var(--ink);color:var(--bg);padding:18px 22px}
+.board-top small{opacity:.75;font-size:14px}
+.board-top h3{font-size:24px;margin:4px 0 14px;color:#fff}
+.clock{display:flex;gap:10px}
+.clock div{background:var(--sun);color:#14143a;border-radius:10px;padding:8px 6px;min-width:62px;text-align:center}
+.clock b{display:block;font:800 28px "Bricolage Grotesque",sans-serif;line-height:1}
+.clock span{font-size:12px;font-weight:600}
+.rows{list-style:none;margin:0;padding:6px 22px 14px}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);animation:slide .5s both}
+.rows li:nth-child(2){animation-delay:.12s}.rows li:nth-child(3){animation-delay:.24s}.rows li:nth-child(4){animation-delay:.36s}
+.rows li:last-child{border:0}
+.rows em{font-style:normal;color:var(--muted);font-size:15px}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(32px,4.4vw,52px);max-width:16em}
+.lead{color:var(--muted);max-width:36em;margin:14px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sun);color:#14143a}
+.tag.closed{background:var(--line);color:var(--muted)}
+.tag.soon{background:var(--hot);color:#fff}
+.meta{font-size:14px;color:var(--muted)}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.steps li{padding:0 28px 0 0;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:14px}
+.steps li::after{content:"";position:absolute;top:22px;left:56px;right:12px;border-top:2px dashed var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::after{content:"+";float:right;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+form{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:26px;display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{font:400 16px "Instrument Sans",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:var(--hot);font-size:14px;min-height:1em;font-weight:500}
+.ok{display:none;background:var(--sun);color:#14143a;border-radius:12px;padding:16px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.hero,.two{grid-template-columns:1fr;gap:36px}.steps{grid-template-columns:1fr;gap:28px}.steps li::after{display:none}nav{display:none}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">Interact<i>Up</i></a>
+<nav aria-label="Main"><a href="#challenges">Challenges</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#join">Join</a></nav>
+<button class="icon" id="theme" aria-label="Switch colour theme">◐</button>
+</div></header>
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Compete on real problems. Get noticed for what you build.</h1>
+<p>InteractUp runs hackathons and case competitions for students. Solve a live brief, build in a team of up to three, and put your work in front of the people hiring.</p>
+<div class="cta"><a class="btn" href="#join">Join a challenge</a><a class="btn ghost" href="#challenges">See what’s open</a></div>
+</div>
+<aside class="board" aria-label="Featured challenge">
+<div class="board-top"><small>Open now · Round 1 closes in</small><h3>Nexus National Hackathon</h3>
+<div class="clock" role="timer" aria-live="off"><div><b id="d">--</b><span>days</span></div><div><b id="h">--</b><span>hours</span></div><div><b id="m">--</b><span>mins</span></div><div><b id="s">--</b><span>secs</span></div></div></div>
+<ul class="rows">
+<li><span>Prize pool</span><em>₹50,000</em></li>
+<li><span>Work bonus</span><em>+₹50,000</em></li>
+<li><span>Team size</span><em>1 to 3 members</em></li>
+<li><span>Rounds</span><em>3 project-based</em></li>
+</ul></aside>
+</div>
+
+<section id="challenges"><div class="wrap">
+<h2>Pick a challenge that fits how you build</h2>
+<p class="lead">Filter by format. Sample listings show how new challenges will appear.</p>
+<div class="chips" role="group" aria-label="Filter challenges" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>From sign-up to shortlist in three steps</h2>
+<ol class="steps">
+<li><h3>Register your team</h3><p>Sign up alone or with up to two teammates. Registration takes a couple of minutes.</p></li>
+<li><h3>Build and submit</h3><p>Design, code and deploy. Submit one document with your live link, code repository, video and a note on the tools you used.</p></li>
+<li><h3>Get judged</h3><p>Reviewers score each round on design, creativity and execution. Top teams move forward and unlock prizes and internship openings.</p></li>
+</ol>
+</div></section>
+
+<section id="faq"><div class="wrap two">
+<div><h2>Questions teams ask first</h2><p class="lead">Can’t find yours? Ask through the form and we’ll reply by email.</p></div>
+<div>
+<details><summary>Who can take part?</summary><p>Students and early-career builders. Each challenge page lists its own eligibility.</p></details>
+<details><summary>Can I use AI tools?</summary><p>Yes, where the challenge allows it. Always list the tools you used in your submission.</p></details>
+<details><summary>What do I submit?</summary><p>Each round states its own deliverables. For Nexus Round 1 that is one Word document with your live website, source code, Drive folder and walkthrough video links, plus a project explanation and tools disclosure.</p></details>
+<details><summary>Does it cost anything?</summary><p>Listings show any fee up front. Nexus is online and open to register.</p></details>
+</div>
+</div></section>
+
+<section id="join"><div class="wrap two">
+<div><h2>Hold your spot in the next challenge</h2><p class="lead">Tell us who you are and which format you want. This demo form checks your input but stores nothing.</p></div>
+<form id="f" novalidate>
+<label>Full name<input id="n" autocomplete="name"><span class="err" id="en"></span></label>
+<label>Email<input id="e" type="email" autocomplete="email"><span class="err" id="ee"></span></label>
+<label>Format<select id="t"><option>Hackathon</option><option>Case competition</option><option>Design sprint</option></select></label>
+<button class="btn" type="submit">Hold my spot</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 InteractUp. Concept redesign built for the Nexus challenge.</span><span>Online · Open to students</span></div></footer>
+<script>
+var items=[
+{n:"Nexus National Hackathon",t:"Hackathon",s:"open",d:"Reimagine a website in three project rounds. ₹50,000 prize pool and internship openings.",m:"Online · Teams of 1 to 3"},
+{n:"Lead the Justice",t:"Case competition",s:"closed",d:"A social impact case competition run with an NGO partner.",m:"Ran 29 May to 20 Jun 2026"},
+{n:"Design sprint",t:"Design sprint",s:"soon",d:"A short, timed brief for interface and brand designers. Sample listing.",m:"Dates to be announced"},
+{n:"Pitch league",t:"Case competition",s:"soon",d:"Pitch a business answer to a live case in front of a panel. Sample listing.",m:"Dates to be announced"}];
+var lab={open:"Open",closed:"Closed",soon:"Coming soon"},cls={open:"tag",closed:"tag closed",soon:"tag soon"};
+var types=["All","Hackathon","Case competition","Design sprint"],cur="All";
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function draw(){var g=document.getElementById("grid");g.textContent="";
+items.filter(function(i){return cur==="All"||i.t===cur}).forEach(function(i){
+var c=el("article","card");c.appendChild(el("span",cls[i.s],lab[i.s]));c.appendChild(el("h3","",i.n));c.appendChild(el("p","",i.d));c.appendChild(el("div","meta",i.m));g.appendChild(c)});
+if(!g.children.length)g.appendChild(el("p","lead","No challenges in this format yet. Join below to hear first."))}
+var ch=document.getElementById("chips");
+types.forEach(function(t){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",t===cur);b.onclick=function(){cur=t;[].forEach.call(ch.children,function(x){x.setAttribute("aria-pressed",x===b)});draw()};ch.appendChild(b)});
+draw();
+var end=new Date("2026-12-12T05:37:00+05:30").getTime();
+function tick(){var r=Math.max(0,end-Date.now()),p=function(v){return String(v).padStart(2,"0")};
+document.getElementById("d").textContent=p(Math.floor(r/864e5));
+document.getElementById("h").textContent=p(Math.floor(r/36e5)%24);
+document.getElementById("m").textContent=p(Math.floor(r/6e4)%60);
+document.getElementById("s").textContent=p(Math.floor(r/1e3)%60)}
+tick();setInterval(tick,1000);
+var root=document.documentElement;
+try{var sv=localStorage.getItem("iu-theme");if(sv)root.setAttribute("data-theme",sv)}catch(x){}
+document.getElementById("theme").onclick=function(){var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);var v=dark?"light":"dark";root.setAttribute("data-theme",v);try{localStorage.setItem("iu-theme",v)}catch(x){}};
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();
+var n=document.getElementById("n").value.trim(),e=document.getElementById("e").value.trim(),bad=false;
+document.getElementById("en").textContent=n?"":"Enter your full name.";
+var okMail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+document.getElementById("ee").textContent=okMail?"":"Enter a valid email, like name@college.edu.";
+if(!n||!okMail)return;
+var o=document.getElementById("ok");o.style.display="block";
+o.textContent="You’re on the list, "+n.split(" ")[0]+". We’ll email you when the next "+document.getElementById("t").value.toLowerCase()+" opens."};
+</script>
+</body>
+</html>
